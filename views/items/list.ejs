@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<h1>Clubs</h1><form>
+<label>Search <input name="q" value="<%= query.q %>"></label>
+<label>Category <select name="category"><option value="">all</option><% for (const g of categories) { %><option <%= query.category === g ? 'selected' : '' %>><%= g %></option><% } %></select></label>
+<label>Sort by <select name="sort"><% for (const s of ['name','memberCount']) { %><option <%= query.sort === s ? 'selected' : '' %>><%= s %></option><% } %></select></label>
+<label>Order <select name="order"><% for (const o of ['asc','desc']) { %><option <%= query.order === o ? 'selected' : '' %>><%= o %></option><% } %></select></label>
+<button class="button">Apply</button></form>
+<ul><% for (const c of items) { %><li><a href="/clubs/<%= c.id %>"><%= c.name %></a> (<%= c.category %>, <%= c.memberCount %>/<%= c.capacity %>)</li><% } %></ul>
+<% if (!items.length) { %><p>No clubs found.</p><% } %>
+<%- include('../partials/footer') %>

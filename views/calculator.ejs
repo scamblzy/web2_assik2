@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<h1>Attendance calculator</h1><form method="post" action="/calculator">
+<% for (const [f, label] of [['totalSessions','Total sessions'],['attendedSessions','Attended sessions'],['excusedAbsences','Excused absences']]) { %>
+<div class="field"><label for="<%= f %>"><%= label %></label><input id="<%= f %>" name="<%= f %>" type="number" min="<%= f === 'totalSessions' ? 1 : 0 %>" max="<%= f === 'excusedAbsences' ? 499 : 500 %>" required value="<%= query[f] %>">
+<% if (errors[f]) { %><p class="field-error"><%= errors[f] %></p><% } %></div><% } %>
+<button class="button">Calculate</button></form>
+<% if (result) { %><h2>Result: <%= result.attendancePercent %>%, <%= result.status %></h2><p>You can miss <%= result.canMissMore %> more session(s).</p><% } %>
+<h2>History</h2>
+<% if (!history.length) { %><p>No calculations yet.</p><% } else { %>
+<div class="table-wrap"><table><tr><th>Date</th><th>Total</th><th>Attended</th><th>Excused</th><th>Attendance</th><th>Status</th></tr>
+<% for (const e of history) { %><tr><td><%= e.createdAt.slice(0, 19).replace('T', ' ') %></td><td><%= e.input.totalSessions %></td><td><%= e.input.attendedSessions %></td><td><%= e.input.excusedAbsences %></td><td><%= e.result.attendancePercent %>%</td><td><%= e.result.status %></td></tr><% } %></table></div>
+<p><a href="/api/history.csv">Download CSV</a></p><% } %>
+<%- include('partials/footer') %>

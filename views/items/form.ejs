@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<h1>Club</h1><form method="post" action="<%= action %>">
+<% for (const [name, r] of Object.entries(schema)) { %><label><%= name %>
+<% if (r.type === 'enum') { %><select name="<%= name %>" required><% for (const v of r.values) { %><option <%= values?.[name] === v ? 'selected' : '' %>><%= v %></option><% } %></select>
+<% } else if (r.type === 'integer') { %><input type="number" name="<%= name %>" min="<%= r.min %>" max="<%= r.max %>" required value="<%= values?.[name] %>">
+<% } else { %><input name="<%= name %>" minlength="<%= r.min %>" maxlength="<%= r.max %>" <%= r.required ? 'required' : '' %> value="<%= values?.[name] %>"><% } %>
+<% if (errors[name]) { %><span class="field-error"><%= errors[name] %></span><% } %></label><% } %>
+<button class="button">Save</button></form>
+<%- include('../partials/footer') %>
