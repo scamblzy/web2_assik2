@@ -1,0 +1,5 @@
+<%- include('../partials/header') %>
+<h1><%= item.name %></h1><dl><% for (const k of ['category','room','capacity','memberCount','description','createdAt','updatedAt']) { %><dt><%= k %></dt><dd><%= item[k] %></dd><% } %></dl>
+<p><a href="/clubs/<%= item.id %>/edit">Edit</a></p>
+<form method="post" action="/clubs/<%= item.id %>/delete" onsubmit="return confirm('Delete this club?')"><button class="button">Delete</button></form>
+<%- include('../partials/footer') %>
